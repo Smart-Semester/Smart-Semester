@@ -1,0 +1,321 @@
+{
+  "catalog_year": 2026,
+  "courses": [
+    {
+      "code": "CS 1428",
+      "summary": {
+        "code": "CS 1428",
+        "body": "Your first real programming course, taught in C++. You learn to break a problem into steps and turn it into working code: variables, if statements, loops, functions, and arrays. It is 4 credit hours because a weekly lab is required on top of lecture. One past section had 7 programming assignments, lab grades, three tests, and a comprehensive final worth 25% of the grade. Instructors grade on clean, readable code and on testing your own work, not just getting the right output. If you have never coded before, start every assignment the day it is posted.",
+        "workload": "moderate",
+        "source": "manual",
+        "status": "approved",
+        "updated_at": "2026-10-14"
+      },
+      "resources": [
+        {
+          "title": "Learn C++",
+          "url": "https://www.learncpp.com/",
+          "kind": "reference",
+          "note": "Free, thorough C++ tutorial. Chapters 1 through 8 line up with the first half of the course."
+        },
+        {
+          "title": "Exercism: C++ Track",
+          "url": "https://exercism.org/tracks/cpp",
+          "kind": "practice",
+          "note": "Small C++ exercises with automatic feedback. Good reps for loops, functions, and arrays."
+        },
+        {
+          "title": "CS50x (Harvard)",
+          "url": "https://cs50.harvard.edu/x/",
+          "kind": "video",
+          "note": "Free Harvard intro lectures. Uses C instead of C++, but the problem solving and memory lessons carry over directly."
+        }
+      ]
+    },
+    {
+      "code": "CS 2308",
+      "summary": {
+        "code": "CS 2308",
+        "body": "The jump from small programs to managing memory yourself, still in C++. The big topics are pointers, dynamic memory, linked lists, stacks and queues, and your first real classes and objects, plus basic searching and sorting with time complexity. All work is compiled and run in a Linux terminal. Past sections had 6 to 7 programming assignments plus exams. Pointers are where most students get stuck, so practice them before the linked list assignment arrives, and get comfortable in the terminal before week one.",
+        "workload": "moderate",
+        "source": "manual",
+        "status": "approved",
+        "updated_at": "2026-10-14"
+      },
+      "resources": [
+        {
+          "title": "Learn C++: Introduction to Pointers",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-pointers/",
+          "kind": "reference",
+          "note": "Read this before pointers show up in lecture. Chapter 19 of the same site covers new and delete."
+        },
+        {
+          "title": "LeetCode: Linked List",
+          "url": "https://leetcode.com/explore/learn/card/linked-list/",
+          "kind": "practice",
+          "note": "Guided linked list problems. Do the easy ones while the topic is in class."
+        },
+        {
+          "title": "The Missing Semester (MIT)",
+          "url": "https://missing.csail.mit.edu/",
+          "kind": "video",
+          "note": "Short MIT lectures on the terminal, the shell, and Git. Watch the shell lecture before your first Linux assignment."
+        }
+      ]
+    },
+    {
+      "code": "CS 2315",
+      "summary": {
+        "code": "CS 2315",
+        "body": "A writing course, not a coding course. You learn classic and modern ethical frameworks and use them to argue real cases about privacy, security, intellectual property, automation, accessibility, and how technology affects different groups of people. It is writing intensive: expect frequent writing, group presentations, and a substantial term paper built on a literature review. The library keeps a research guide made for this course, including IEEE citation help. Pick a paper topic you actually care about early, because finding good sources takes longer than the writing.",
+        "workload": "moderate",
+        "source": "manual",
+        "status": "approved",
+        "updated_at": "2026-10-14"
+      },
+      "resources": [
+        {
+          "title": "TXST Library: CS 2315 Course Guide",
+          "url": "https://guides.library.txstate.edu/CS2315",
+          "kind": "reference",
+          "note": "The library's research guide built for this course: picking a topic, finding sources, and IEEE citations."
+        },
+        {
+          "title": "ACM Code of Ethics",
+          "url": "https://www.acm.org/code-of-ethics",
+          "kind": "reference",
+          "note": "The professional code you will be asked to apply to real cases."
+        },
+        {
+          "title": "Purdue OWL: IEEE Style",
+          "url": "https://owl.purdue.edu/owl/research_and_citation/ieee_style/index.html",
+          "kind": "reference",
+          "note": "Quick answers on formatting IEEE citations for the term paper."
+        }
+      ]
+    },
+    {
+      "code": "CS 2325",
+      "summary": {
+        "code": "CS 2325",
+        "body": "How a computer actually runs your code. You learn how numbers and text are stored in binary, write assembly language, follow what the compiler turns your code into, and study processor parts, logic circuits, and the memory hierarchy, including caches. In the current degree plan it is taken sophomore year alongside Data Structures, and it unlocks Computing Systems Fundamentals and the later systems courses. CS 2318 Assembly Language also satisfies those prerequisites. Expect assembly programming and plenty of binary and hexadecimal conversion practice.",
+        "workload": "moderate",
+        "source": "manual",
+        "status": "approved",
+        "updated_at": "2026-10-14"
+      },
+      "resources": [
+        {
+          "title": "Compiler Explorer",
+          "url": "https://godbolt.org/",
+          "kind": "tool",
+          "note": "Paste C++ and see the assembly it compiles to, line by line. The fastest way to connect the two."
+        },
+        {
+          "title": "Nand to Tetris",
+          "url": "https://www.nand2tetris.org/",
+          "kind": "practice",
+          "note": "Free projects that build a computer from logic gates up to assembly. Use the early projects alongside the logic circuits unit."
+        },
+        {
+          "title": "Computer Systems: A Programmer's Perspective",
+          "url": "https://csapp.cs.cmu.edu/",
+          "kind": "reference",
+          "note": "Carnegie Mellon's systems textbook site. The student site covers data representation and the memory hierarchy."
+        }
+      ]
+    },
+    {
+      "code": "CS 3354",
+      "summary": {
+        "code": "CS 3354",
+        "body": "Your switch from C++ to Java, with the focus on designing programs well instead of just making them run. Topics include inheritance and polymorphism, UML diagrams, design patterns, exception handling, testing, threads, and building a graphical interface. The current catalog also includes using AI to extend and refactor code. Past sections mixed written exercises with a few larger Java programs. Java syntax comes quickly if you know C++; the real work is planning your class design before you write code. CS 3358 must be finished first.",
+        "workload": "moderate",
+        "source": "manual",
+        "status": "approved",
+        "updated_at": "2026-10-14"
+      },
+      "resources": [
+        {
+          "title": "Refactoring.Guru: Design Patterns",
+          "url": "https://refactoring.guru/design-patterns",
+          "kind": "reference",
+          "note": "Illustrated explanations of the classic design patterns, with Java examples."
+        },
+        {
+          "title": "Dev.java: Learn Java",
+          "url": "https://dev.java/learn/",
+          "kind": "reference",
+          "note": "Oracle's official Java tutorials. The object oriented programming and exceptions sections match the course."
+        },
+        {
+          "title": "Exercism: Java Track",
+          "url": "https://exercism.org/tracks/java",
+          "kind": "practice",
+          "note": "Short Java exercises to get fluent in the syntax fast when you are coming from C++."
+        }
+      ]
+    },
+    {
+      "code": "CS 3358",
+      "summary": {
+        "code": "CS 3358",
+        "body": "The course the rest of the CS degree builds on. You implement classic data structures in C++ on Linux, including lists, stacks, queues, trees, heaps, hash tables, and graphs, and learn to measure how fast code runs with Big O analysis. Recursion and sorting algorithms are major pieces too. One Spring 2026 section had 8 programming assignments, a short quiz at the end of most classes, and three exams worth 70% of the grade. Exam questions can point back to the assignments, so do them yourself. This is also the foundation for coding interviews.",
+        "workload": "heavy",
+        "source": "manual",
+        "status": "approved",
+        "updated_at": "2026-10-14"
+      },
+      "resources": [
+        {
+          "title": "LeetCode: Binary Tree",
+          "url": "https://leetcode.com/explore/learn/card/data-structure-tree/",
+          "kind": "practice",
+          "note": "Do the easy tree problems before trees show up on an exam."
+        },
+        {
+          "title": "Hello Interview: Learn DSA",
+          "url": "https://www.hellointerview.com/learn/code",
+          "kind": "practice",
+          "note": "Visual walkthroughs of linked lists, stacks, heaps, trees, and graphs. Doubles as coding interview prep."
+        },
+        {
+          "title": "VisuAlgo",
+          "url": "https://visualgo.net/en",
+          "kind": "tool",
+          "note": "Animations of nearly every structure in the course. Watch a heap or hash table work step by step."
+        },
+        {
+          "title": "MIT 6.006: Introduction to Algorithms",
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+          "kind": "video",
+          "note": "Free MIT lectures. Use them when Big O analysis or sorting needs a second explanation."
+        }
+      ]
+    },
+    {
+      "code": "CS 3360",
+      "summary": {
+        "code": "CS 3360",
+        "body": "A tour of the problems that show up in every computing system: measuring performance, queueing and scheduling, how machines communicate over networks, and running work in parallel without threads corrupting shared data (synchronization). The queueing and performance topics bring in some probability and math. It comes after Data Structures and Computer Organization, and it is the prerequisite for Operating Systems, Computer Networks, and Parallel Programming. Synchronization is usually the hardest idea in the course, so give locks and semaphores extra time.",
+        "workload": "moderate",
+        "source": "manual",
+        "status": "approved",
+        "updated_at": "2026-10-14"
+      },
+      "resources": [
+        {
+          "title": "Operating Systems: Three Easy Pieces",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+          "kind": "reference",
+          "note": "Free textbook. The scheduling and concurrency chapters (locks, semaphores) match this course and set you up for Operating Systems."
+        },
+        {
+          "title": "The Little Book of Semaphores",
+          "url": "https://greenteapress.com/wp/semaphores/",
+          "kind": "practice",
+          "note": "Free book of synchronization puzzles, with a hint before each solution."
+        },
+        {
+          "title": "Computer Networking: A Top Down Approach (companion site)",
+          "url": "https://gaia.cs.umass.edu/kurose_ross/",
+          "kind": "reference",
+          "note": "The authors' site for one of the most widely used networking textbooks. Use it for the networking unit."
+        }
+      ]
+    },
+    {
+      "code": "CS 3398",
+      "summary": {
+        "code": "CS 3398",
+        "body": "Your first real team project course. Teams plan and build software the way companies do: Agile sprints, stand ups, end of sprint demos and reviews, version control with Git, architecture design and documentation, and the use of AI tools. It is writing intensive, so documentation counts alongside the code. Most of the work happens in a team, so set up communication early. You need CS 3354, CS 3358, and Computer Ethics first. Practicing Git branching before the semester makes the first sprint much smoother.",
+        "workload": "heavy",
+        "source": "manual",
+        "status": "approved",
+        "updated_at": "2026-10-14"
+      },
+      "resources": [
+        {
+          "title": "Pro Git",
+          "url": "https://git-scm.com/book/en/v2",
+          "kind": "reference",
+          "note": "The free official Git book. Chapter 3 on branching is what team projects need most."
+        },
+        {
+          "title": "Learn Git Branching",
+          "url": "https://learngitbranching.js.org/",
+          "kind": "practice",
+          "note": "Interactive puzzles for branching, merging, and rebasing. Finish it before your first sprint."
+        },
+        {
+          "title": "The Scrum Guide",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "kind": "reference",
+          "note": "The short official definition of sprints, daily stand ups, reviews, and retrospectives."
+        }
+      ]
+    },
+    {
+      "code": "CS 4371",
+      "summary": {
+        "code": "CS 4371",
+        "body": "A required senior course on how systems get attacked and how to defend them. Topics include security policies and models, cryptography, common vulnerabilities and how to fix them, secure network design, and the techniques attackers use to exploit weak systems. The catalog describes hands on work assessing risk and responding to threats. Only CS 3358 is formally required first, but comfort with Linux, C, and basic networking helps a lot. Practicing on legal capture the flag challenges before the semester is the best warm up.",
+        "workload": "moderate",
+        "source": "manual",
+        "status": "approved",
+        "updated_at": "2026-10-14"
+      },
+      "resources": [
+        {
+          "title": "OverTheWire: Bandit",
+          "url": "https://overthewire.org/wargames/bandit/",
+          "kind": "practice",
+          "note": "Beginner wargame that teaches the Linux skills security work depends on, one level at a time."
+        },
+        {
+          "title": "CyLab Security Academy (formerly picoCTF)",
+          "url": "https://cylabacademy.org/",
+          "kind": "practice",
+          "note": "Carnegie Mellon's free capture the flag challenges in cryptography, web exploitation, forensics, and binary exploitation."
+        },
+        {
+          "title": "OWASP Top 10 (2025)",
+          "url": "https://top10.owasp.org/2025/",
+          "kind": "reference",
+          "note": "The standard list of the most critical web application security risks."
+        }
+      ]
+    },
+    {
+      "code": "CS 4398",
+      "summary": {
+        "code": "CS 4398",
+        "body": "A capstone where your team designs, builds, tests, and delivers a small but complete software system. It is one of the courses that fills the degree's required project course slot. The focus is UML modeling, use cases, the Model View Controller architecture, Agile practices like Extreme Programming, automated regression testing with JUnit, and Git. The department notes that students work with real users who have to be satisfied with the result. CS 3398 is required first. Steady weekly progress matters more than a big push at the end.",
+        "workload": "heavy",
+        "source": "manual",
+        "status": "approved",
+        "updated_at": "2026-10-14"
+      },
+      "resources": [
+        {
+          "title": "JUnit User Guide",
+          "url": "https://docs.junit.org",
+          "kind": "reference",
+          "note": "The official guide to writing automated tests in Java, which this course uses for regression testing."
+        },
+        {
+          "title": "PlantUML",
+          "url": "https://plantuml.com/",
+          "kind": "tool",
+          "note": "Write UML diagrams as plain text and keep them in Git next to the code. Covers use case, class, sequence, and state diagrams."
+        },
+        {
+          "title": "Pro Git: Distributed Workflows",
+          "url": "https://git-scm.com/book/en/v2/Distributed-Git-Distributed-Workflows",
+          "kind": "reference",
+          "note": "How a team shares one repository without overwriting each other's work."
+        }
+      ]
+    }
+  ]
+}
