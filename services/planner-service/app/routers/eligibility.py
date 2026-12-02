@@ -1,46 +1,35 @@
-"""Eligibility router — POST /eligibility/checks."""
-from __future__ import annotations
-
 import os
-
 from fastapi import APIRouter, HTTPException
-
-from app.clients.catalog import CatalogClient, CatalogUnavailableError
+from pydantic import ValidationError
 from app.schemas import EligibilityRequest, EligibilityResponse
 from app.services import evaluator
+from app.clients import fake_catalog
+from app.clients.catalog import CatalogClient, CatalogUnavailableError
 
-router = APIRouter(prefix="/eligibility", tags=["eligibility"])
+router = APIRouter()
 
 
-@router.post("/checks", response_model=EligibilityResponse)
-def create_eligibility_check(request: EligibilityRequest) -> EligibilityResponse:
-    """Check eligibility for a list of planned course codes.
+def fetch_courses(codes):
+    """Fake catalog if USE_FAKE_CATALOG=true, otherwise the real catalog service.
+    Read at request time so tests can switch it with an environment variable."""
+    if os.environ.get("USE_FAKE_CATALOG", "").lower() == "true":
+        return fake_catalog.get_courses(codes)
+    client = CatalogClient(base_url=os.environ.get("CATALOG_URL", "http://localhost:8001"))
+    return client.get_courses(codes)
 
-    1. Normalize planned_codes (strip whitespace, uppercase).
-    2. Fetch catalog data for all codes in one (batched) call.
-    3. Evaluate prereqs/coreqs for each code.
-    4. Return the results.
-    """
-    # Step 1 — normalize
-    planned_codes = [c.strip().upper() for c in request.planned_codes]
 
-    # Step 2 — build client and fetch catalog data
-    catalog_url = os.environ.get("CATALOG_URL", "http://localhost:8001")
-    client = CatalogClient(base_url=catalog_url)
+@router.post("/eligibility-checks", response_model=EligibilityResponse)
+def create_eligibility_check(eligibilityRequest: EligibilityRequest):
+    # normalize course codes
+    eligibilityRequest.planned_codes = [c.upper().replace(" ", "") for c in eligibilityRequest.planned_codes]
+    for completed_course in eligibilityRequest.completed_courses:
+        completed_course.code = completed_course.code.upper().replace(" ", "")
 
     try:
-        catalog_responses = client.get_courses(planned_codes)
+        catalogResponseList = fetch_courses(eligibilityRequest.planned_codes)
     except CatalogUnavailableError as exc:
-        raise HTTPException(
-            status_code=503,
-            detail=f"Catalog service unavailable: {exc}",
-        ) from exc
+        raise HTTPException(status_code=503, detail=f"Catalog service unavailable: {exc}") from exc
+    except ValidationError as exc:
+        raise HTTPException(status_code=502, detail="Catalog service returned data in an unexpected format") from exc
 
-    # Step 3 — build lookup map
-    catalog_map = {resp.code: resp for resp in catalog_responses}
-
-    # Step 4 — evaluate
-    results = evaluator.evaluate(planned_codes, catalog_map, request.completed_courses)
-
-    # Step 5 — return
-    return EligibilityResponse(results=results)
+    return evaluator.evaluate(eligibilityRequest, catalogResponseList)
