@@ -2,11 +2,25 @@ from app.schemas import EligibilityRequest, EligibilityResponse, CatalogResponse
 from typing import List
 from enum import Enum
 
+# grades that can satisfy a min_grade requirement
 GRADE_RANK = {"A": 4, "B": 3, "C": 2, "D": 1}
+# used ONLY to pick which entry to keep when a course appears more than once
+# (retakes). Higher = better. IP outranks F/W so a retake in progress still
+# counts for coreqs.
+KEEP_PRIORITY = {"A": 7, "B": 6, "C": 5, "D": 4, "CR": 3, "IP": 2, "F": 1, "W": 0}
+
 class NodeStatus(Enum):
    MET = "met"
    UNMET = "unmet"
    UNKNOWN = "unknown"
+
+def best_grades(completed_courses) -> dict:
+    """{course_code: best grade}, keeping the best entry when a course was taken more than once."""
+    best = {}
+    for c in completed_courses:
+        if c.code not in best or KEEP_PRIORITY[c.grade] > KEEP_PRIORITY[best[c.code]]:
+            best[c.code] = c.grade
+    return best
 
 def check_node(node, completed, planned, is_coreq) -> NodeStatus:
     if (node == None):
@@ -31,7 +45,7 @@ def check_node(node, completed, planned, is_coreq) -> NodeStatus:
             return NodeStatus.MET
     elif (node.kind == "any_of"):
         results = [check_node(child, completed, planned, is_coreq) for child in node.children]
-        if NodeStatus.MET in results:
+        if NodeStatus.MET in results:        # any child met
             return NodeStatus.MET
         elif NodeStatus.UNKNOWN in results:
             return NodeStatus.UNKNOWN
@@ -39,7 +53,7 @@ def check_node(node, completed, planned, is_coreq) -> NodeStatus:
             return NodeStatus.UNMET
 
 def evaluate(eligibilityRequest: EligibilityRequest, catalogResponseList: List[CatalogResponse]) -> EligibilityResponse:
-    completed = {c.code: c.grade for c in eligibilityRequest.completed_courses}
+    completed = best_grades(eligibilityRequest.completed_courses)
     planned = set(eligibilityRequest.planned_codes)
     catalog_by_code = {c.code: c for c in catalogResponseList}
 
